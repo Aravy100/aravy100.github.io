@@ -3,26 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aravy’s personal website. Product analytics, experimentation, and data science.">
-  <title>Aravy · Product analytics</title>
+  <meta name="description" content="Aravindh Saravanan’s personal portfolio in data science and product analytics.">
+  <title>Aravy · Data scientist</title>
   <style>
-    :root { color-scheme: light; font-family: "DM Sans", system-ui, sans-serif; color: #192923; background: #f7f6ef; }
+    :root { color-scheme: light; --paper: #f7f6ef; --ink: #192923; --green: #245540; --bar: 4.5rem; font-family: 'DM Sans', system-ui, sans-serif; color: var(--ink); background: var(--paper); }
     * { box-sizing: border-box; }
-    body { margin: 0; }
-    main { width: min(46rem, 88%); margin: 0 auto; padding: clamp(5rem, 22vh, 14rem) 0 5rem; }
-    header { border-top: 2px solid #285844; padding-top: 1rem; font-size: 1rem; }
-    h1 { font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(3.25rem, 9vw, 6.5rem); font-weight: 400; letter-spacing: -.055em; line-height: 1.05; margin: 3rem 0 1.25rem; }
-    p { max-width: 32rem; font-size: clamp(1.15rem, 3vw, 1.4rem); line-height: 1.55; margin: 0 0 2rem; }
-    a { display: inline-block; padding: .65rem 0; color: #245540; font-weight: 600; text-underline-offset: .3em; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    html { scroll-padding-top: var(--bar); }
+    body, h1, h2, p { margin: 0; }
+    a { color: var(--green); text-underline-offset: .32em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .wrap { width: min(86%, 68rem); margin-inline: auto; }
+    header { position: sticky; top: 0; z-index: 1; background: var(--paper); border-bottom: 1px solid #c9cec2; }
+    .bar { min-height: var(--bar); display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .name { font-weight: 650; color: var(--ink); text-decoration: none; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; column-gap: clamp(.8rem, 2vw, 2rem); }
+    nav a { padding-block: .7rem; font-size: .95rem; text-decoration: none; }
+    nav a:hover, .name:hover { text-decoration: underline; }
+    section { min-height: calc(100vh - var(--bar)); min-height: calc(100svh - var(--bar)); display: grid; align-items: center; padding-block: 4rem; }
+    h1, h2 { font-family: 'Iowan Old Style', Georgia, serif; font-weight: 400; letter-spacing: -.055em; line-height: 1.02; }
+    h1 { font-size: clamp(3.75rem, 9vw, 7.5rem); }
+    h2 { font-size: clamp(3.2rem, 8vw, 6.4rem); }
+    .lead { margin-block: 1.5rem 2rem; max-width: 43rem; font-size: clamp(1.3rem, 2.5vw, 2rem); line-height: 1.45; }
+    .contact { display: inline-block; font-weight: 600; padding-block: .5rem; }
+    .chapter { border-top: 1px solid #c9cec2; }
+    #impact, #testimonials { background: #e8ede4; }
+    #skills { background: #233e32; color: var(--paper); }
+    @media (max-width: 48rem) {
+      :root { --bar: 6.5rem; }
+      .wrap { width: 90%; }
+      .bar { flex-direction: column; align-items: flex-start; justify-content: center; gap: .25rem; }
+      nav { width: 100%; justify-content: space-between; column-gap: .45rem; }
+      nav a { font-size: .85rem; }
+    }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   </style>
 </head>
 <body>
+  <header>
+    <div class="wrap bar">
+      <a class="name" href="#intro">Aravindh Saravanan</a>
+      <nav aria-label="Portfolio sections">
+        <a href="#impact">Impact</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#resume">Résumé</a>
+      </nav>
+    </div>
+  </header>
   <main>
-    <header>Aravindh Saravanan</header>
-    <h1>Hi, I’m Aravy.</h1>
-    <p>I use data to understand how people use products and help teams decide what to change.</p>
-    <a href="https://www.linkedin.com/in/aravy/">Find me on LinkedIn <span aria-hidden="true">↗</span></a>
+    <section id="intro" aria-labelledby="greeting">
+      <div class="wrap">
+        <h1 id="greeting">Hi, I’m Aravy.</h1>
+        <p class="lead">I’m a data scientist. I help product leaders understand what customers do, why it matters, and what to build next.</p>
+        <a class="contact" href="https://www.linkedin.com/in/aravy/" target="_blank" rel="noopener">Find me on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="chapter" id="impact" aria-labelledby="impact-title">
+      <div class="wrap"><h2 id="impact-title">Impact</h2></div>
+    </section>
+    <section class="chapter" id="projects" aria-labelledby="projects-title">
+      <div class="wrap"><h2 id="projects-title">Projects</h2></div>
+    </section>
+    <section class="chapter" id="skills" aria-labelledby="skills-title">
+      <div class="wrap"><h2 id="skills-title">Skills</h2></div>
+    </section>
+    <section class="chapter" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="wrap"><h2 id="testimonials-title">Testimonials</h2></div>
+    </section>
+    <section class="chapter" id="resume" aria-labelledby="resume-title">
+      <div class="wrap"><h2 id="resume-title">Résumé</h2></div>
+    </section>
   </main>
 </body>
 </html>
