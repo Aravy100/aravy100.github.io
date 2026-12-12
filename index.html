@@ -8,32 +8,212 @@
   <style>
     :root { color-scheme: light; --paper: #f7f6ef; --ink: #192923; --green: #245540; --bar: 4.5rem; font-family: 'DM Sans', system-ui, sans-serif; color: var(--ink); background: var(--paper); }
     * { box-sizing: border-box; }
-    html { scroll-padding-top: var(--bar); }
+    html {
+      --page-height: calc(100svh - var(--bar));
+      --page-inset: clamp(2rem, 19svh - 6rem, 10rem);
+      --heading-gap: clamp(1.75rem, 4.5svh, 4rem);
+      scroll-padding-top: var(--bar);
+    }
     body, h1, h2, p { margin: 0; }
     a { color: var(--green); text-underline-offset: .32em; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     .wrap { width: min(86%, 68rem); margin-inline: auto; }
     header { position: sticky; top: 0; z-index: 1; background: var(--paper); border-bottom: 1px solid #c9cec2; }
-    .bar { min-height: var(--bar); display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .bar { min-height: calc(var(--bar) - 1px); display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
     .name { font-weight: 650; color: var(--ink); text-decoration: none; }
     nav { display: flex; align-items: center; flex-wrap: wrap; column-gap: clamp(.8rem, 2vw, 2rem); }
     nav a { padding-block: .7rem; font-size: .95rem; text-decoration: none; }
-    nav a:hover, .name:hover { text-decoration: underline; }
-    section { min-height: calc(100vh - var(--bar)); min-height: calc(100svh - var(--bar)); display: grid; align-items: center; padding-block: 4rem; }
+    nav a:hover, nav a[aria-current="location"], .name:hover { text-decoration: underline; }
+    #intro { min-height: var(--page-height); display: grid; align-items: center; padding-block: 4rem; }
     h1, h2 { font-family: 'Iowan Old Style', Georgia, serif; font-weight: 400; letter-spacing: -.055em; line-height: 1.02; }
     h1 { font-size: clamp(3.75rem, 9vw, 7.5rem); }
-    h2 { font-size: clamp(3.2rem, 8vw, 6.4rem); }
+    h2 { font-size: clamp(2.5rem, min(6.5vw, 10svh), 5.25rem); text-wrap: balance; }
     .lead { margin-block: 1.5rem 2rem; max-width: 43rem; font-size: clamp(1.3rem, 2.5vw, 2rem); line-height: 1.45; }
     .contact { display: inline-block; font-weight: 600; padding-block: .5rem; }
+    /* Shared chapter frame. The title stays fixed as the content below it expands. */
     .chapter { border-top: 1px solid #c9cec2; }
+    .chapter-layout {
+      min-height: calc(var(--page-height) - 1px);
+      padding-block: var(--page-inset);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      row-gap: var(--heading-gap);
+      align-items: center;
+    }
     #impact, #testimonials { background: #e8ede4; }
-    #skills { background: #233e32; color: var(--paper); }
+    .impact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(3rem, 12svh, 10rem) 2.5rem; }
+    .impact-item { container-type: inline-size; }
+    .impact-item h3 { margin: 0; color: var(--green); font-family: 'Iowan Old Style', Georgia, serif; font-size: min(3rem, 10.1cqi); font-weight: 400; letter-spacing: -.045em; line-height: 1.1; white-space: nowrap; }
+    .impact-item p { margin-top: .75rem; max-width: 34ch; font-size: clamp(1rem, min(1.35vw, 2svh), 1.125rem); line-height: 1.55; text-wrap: pretty; }
+    #about > .wrap { position: relative; min-height: max(37rem, var(--page-height) - 1px); }
+    .timeline { --dot: .875rem; --stem: clamp(1.5rem, 5svh, 4rem); --rule: #86a08f; position: absolute; inset: 0; display: grid; grid-template-columns: 3rem repeat(6, minmax(0, 1fr)) 3rem; margin: 0; padding: 0; list-style: none; }
+    .timeline::before { content: ''; position: absolute; inset: 50% 1.5rem auto; height: 2px; transform: translateY(-50%); background: var(--rule); }
+    .timeline li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: center; min-width: 0; }
+    .timeline button { position: relative; display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; }
+    .timeline button:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: .25rem; }
+    .timeline .origin svg { position: relative; width: 3rem; height: 3rem; color: var(--green); background: var(--paper); padding-right: .3rem; }
+    .milestone { width: 100%; min-width: 0; }
+    .marker { flex: none; display: grid; justify-items: center; width: var(--dot); height: var(--stem); background: linear-gradient(var(--rule),var(--rule)) center / 1px 100% no-repeat; }
+    .marker::after { content: ''; box-sizing: border-box; width: var(--dot); height: var(--dot); border: 2px solid var(--green); border-radius: 50%; background: var(--paper); transform: translateY(-50%); }
+    .year { font-size: clamp(.875rem, 1.2vw, 1rem); font-weight: 550; color: #506759; }
+    .position { font: 500 clamp(1.3rem, 2.15vw, 1.75rem)/1.12 'Iowan Old Style', Georgia, serif; letter-spacing: -.035em; text-align: center; color: var(--green); white-space: nowrap; }
+    .milestone-art { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; height: clamp(3.25rem, 7.5svh, 4.75rem); width: 100%; }
+    .milestone-art img { width: min(17.5vw, 14.5rem); }
+    .milestone-art .boulder { width: min(16vw, 24svh, 12.5rem); }
+    .internship .position { font-size: clamp(1.1rem, 1.65vw, 1.375rem); }
+    .milestone-art .cires { width: min(5.5vw, 4rem); }
+    .milestone-art .pdc { width: min(7vw, 5.5rem); }
+    .milestone-art svg { width: 3.25rem; color: var(--green); }
+    .timeline button[aria-expanded="true"] .marker::after { background: var(--green); box-shadow: 0 0 0 .35rem #2455401a; }
+    .timeline .present .marker { height: 0; }
+    .timeline .present .marker::after { border-color: #1c8549; background: #1c8549; box-shadow: 0 0 0 .35rem #1c854923; }
+    .timeline .present .year { color: var(--green); position: absolute; top: calc(50% + 1.25rem); }
+    .timeline .present { width: 3rem; height: 3rem; justify-content: center; }
+    .journey-detail, .journey-hint { position: absolute; inset: auto 0 clamp(1.25rem, 6svh, 6rem); margin-inline: auto; max-width: 50rem; text-align: center; text-wrap: balance; line-height: 1.55; font-size: 1.05rem; }
+    .journey-detail strong { color: var(--green); font-weight: 650; }
+    .journey-hint { color: #52695c; font-size: .9rem; }
+    .timeline:has([aria-expanded="true"]) + .journey-hint { display: none; }
+    @media (min-width: 54.01rem) {
+      /* Anchor every stem to the midpoint, independent of the height of its label. */
+      .timeline .milestone { top: 50%; align-self: start; width: max-content; min-width: 100%; }
+      .milestone-art { width: max-content; grid-template-columns: auto; }
+      .milestone-art:has(.boulder) { height: auto; }
+      .internship { --stem: clamp(1rem, 3.25svh, 2.5rem); }
+      .internship .milestone-art { height: 2.25rem; }
+      .timeline .above .milestone { flex-direction: column-reverse; transform: translateY(-100%); }
+      .above .marker::after { align-self: end; transform: translateY(50%); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes present-pulse { from { box-shadow: 0 0 0 0 #1c854952; } to { box-shadow: 0 0 0 .75rem #1c854900; } }
+      .present .marker::after { animation: present-pulse 2.4s ease-out infinite; }
+      .milestone-art { transition: transform .2s ease; }
+      .timeline button[aria-expanded="true"] .milestone-art { transform: scale(1.06); }
+    }
+    #testimonials { min-height: var(--page-height); }
+    .testimonials-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+    .motion-toggle { display: flex; align-items: center; gap: .5rem; background: transparent; border: 1px solid #a6b9aa; border-radius: 2rem; padding: .65rem 1rem; color: var(--green); font: 500 .9rem/1.3 system-ui, sans-serif; cursor: pointer; }
+    .motion-toggle[hidden] { display: none; }
+    .motion-toggle::before { content: ''; width: .25rem; height: .75rem; border-inline: .18rem solid; }
+    .motion-toggle.play::before { width: 0; height: 0; border: .4rem solid transparent; border-left: .6rem solid; border-right: 0; }
+    .motion-toggle:hover { background: #dbe5da; }
+    .motion-toggle:focus-visible, .quote-row:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .quote-cloud { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 10svh, 8rem); }
+    .quote-row { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent); }
+    .quote-row::-webkit-scrollbar { display: none; }
+    .quote-track, .quote-set { display: flex; align-items: center; width: max-content; }
+    .quote-set { gap: clamp(2rem, 5vw, 6rem); padding-right: clamp(2rem, 5vw, 6rem); }
+    .quote-set blockquote { margin: 0; white-space: nowrap; color: #3d604e; font: 400 clamp(1.125rem, 1.65vw, 1.5rem)/1.3 'Iowan Old Style', Georgia, serif; }
+    .quote-set .small { font-size: clamp(1rem, 1.35vw, 1.2rem); color: #526b5d; }
+    .quote-set .highlight { font-size: clamp(1.35rem, 2.15vw, 2rem); color: var(--green); letter-spacing: -.02em; }
+    .quote-set .strong { font-size: clamp(1.5rem, 2.55vw, 2.5rem); color: var(--ink); letter-spacing: -.03em; }
+    .quote-set .featured { font-size: clamp(2.3rem, 4vw, 3.75rem); color: var(--green); font-style: italic; letter-spacing: -.04em; }
+    #expertise { background: #233e32; color: var(--paper); }
+    #expertise > .wrap { grid-template-rows: auto auto auto 1fr; row-gap: 0; align-items: start; }
+    .expertise-tabs { display: flex; gap: clamp(1rem, 3.5vw, 3.5rem); margin-block: clamp(1.5rem, 18svh - 6rem, 8rem) clamp(.75rem, 2svh, 2rem); border-bottom: 1px solid #ffffff40; }
+    .expertise-tabs button { padding: .85rem 0; margin-bottom: -1px; background: none; border: 0; border-bottom: 3px solid transparent; color: #c5d4ca; font: inherit; font-weight: 500; font-size: clamp(.9rem, 1.45vw, 1.1rem); cursor: pointer; }
+    .expertise-tabs button:hover, .expertise-tabs [aria-selected="true"] { color: var(--paper); border-color: #c4e3ad; }
+    #expertise :focus-visible { outline: 2px solid #c4e3ad; outline-offset: 4px; }
+    #expertise details { border-bottom: 1px solid #ffffff30; }
+    #expertise summary { display: grid; grid-template-columns: 2fr 3fr 1.5rem; gap: 1.5rem; align-items: center; padding-block: clamp(1rem, 2.8svh, 2rem); list-style: none; cursor: pointer; }
+    #expertise summary::-webkit-details-marker { display: none; }
+    #expertise summary::after { content: '+'; color: #c4e3ad; font-size: 1.6rem; font-weight: 300; text-align: center; }
+    #expertise details[open] summary::after { content: '−'; }
+    #expertise summary strong { font: 400 clamp(1.45rem, 2.35vw, 2rem)/1.15 'Iowan Old Style', Georgia, serif; letter-spacing: -.03em; }
+    #expertise summary:hover strong, #expertise details[open] strong { color: #c4e3ad; }
+    #expertise summary span, #expertise [role="tabpanel"] p { color: #d4dfd6; line-height: 1.55; }
+    #expertise details p { padding-bottom: 1.4rem; max-width: 75ch; }
+    .workflow-link { justify-self: start; margin-top: 1.6rem; color: #c4e3ad; font-size: .95rem; }
+    .workflow { display: grid; grid-template-columns: 39% 1fr; grid-template-rows: repeat(7, auto); column-gap: 9%; counter-reset: step; }
+    .workflow button { grid-column: 1; display: flex; align-items: center; gap: 1rem; padding: clamp(.75rem, 1.95svh, 1.65rem) 0; background: none; border: 0; border-bottom: 1px solid #c9cec2; color: #52695c; font: inherit; font-size: clamp(1rem, 1.55vw, 1.25rem); text-align: left; cursor: pointer; counter-increment: step; }
+    .workflow button::before { content: counter(step, decimal-leading-zero); font-size: .8rem; font-variant-numeric: tabular-nums; }
+    .workflow button:hover, .workflow button[aria-expanded="true"] { color: var(--green); border-color: currentColor; }
+    .workflow button[aria-expanded="true"] { font-weight: 650; cursor: default; }
+    .workflow button[aria-expanded="true"]::after { content: '→'; margin-left: auto; }
+    .workflow button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .workflow-answer { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+    .workflow-answer h3 { margin: 0 0 1.25rem; color: var(--green); font: italic 400 clamp(2.25rem, 4.2vw, 3.6rem)/1.08 'Iowan Old Style', Georgia, serif; letter-spacing: -.04em; text-wrap: balance; }
+    .workflow-answer p { max-width: 48ch; font-size: clamp(1rem, 1.35vw, 1.15rem); line-height: 1.65; }
+
+    .tool-cloud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: clamp(2.5rem, 11svh, 9rem); padding: 0; margin: 0; list-style: none; }
+    .tool-cloud li { --offset: -12%; display: grid; place-items: center; height: clamp(2.5rem, 4.6vh, 3.25rem); position: relative; left: var(--offset); }
+    .tool-cloud li:nth-child(n+5):nth-child(-n+8) { --offset: 14%; }
+    .tool-cloud li:nth-child(n+9) { --offset: -7%; }
+    .tool-logo { display: flex; align-items: center; justify-content: center; gap: .4em; font-size: min(2.1vw, 1.7rem); font-weight: 600; letter-spacing: -.04em; color: #192322; }
+    .tool-logo img, .tool-logo svg { width: min(3.4vw, 2.7rem); height: min(3.4vw, 2.7rem); object-fit: contain; }
+    .tool-logo .wordmark { width: min(12.6vw, 10rem); }
+    .tool-logo .oracle { width: min(10.5vw, 8.25rem); }
+    .tool-logo .scikit { width: min(7.8vw, 6.2rem); height: min(7.8vw, 6.2rem); position: absolute; }
+    .tool-logo .hive { width: min(4.8vw, 3.8rem); height: min(4.4vw, 3.5rem); }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes float-in {
+        from { opacity: 0; transform: translateY(1rem); }
+        65% { opacity: 1; transform: translateY(-.25rem); }
+        to { transform: translateY(0); }
+      }
+      .tool-cloud.arrived li { animation: float-in .85s ease-out backwards; }
+      .tool-cloud.arrived li:nth-child(3n+2) { animation-delay: .14s; }
+      .tool-cloud.arrived li:nth-child(3n) { animation-delay: .28s; }
+      .tool-logo { transition: transform .22s ease; }
+      .tool-cloud li:hover .tool-logo { transform: scale(1.08); }
+    }
+    #resume { min-height: 0; padding-block: 2rem; }
+    #resume-title { font-size: 2rem; }
+    @media (max-width: 48rem) {
+      .workflow { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .workflow button { padding-block: 1rem; }
+      .workflow button::after { content: '+'; margin-left: auto; }
+      .workflow button[aria-expanded="true"]::after { content: '−'; }
+      .workflow-answer { grid-area: auto; padding: 1.5rem 0; }
+      .workflow-answer h3 { font-size: 2rem; margin-bottom: .75rem; }
+      .expertise-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .7rem; border: 0; }
+      .expertise-tabs button { border-bottom-color: #ffffff40; font-size: clamp(.8rem, 3.6vw, 1rem); text-align: left; }
+      #expertise summary { grid-template-columns: 1fr 1.5rem; gap: .5rem; }
+      #expertise summary::after { grid-column: 2; grid-row: 1; }
+      #expertise summary span { grid-column: 1 / -1; }
+    }
+    @media (max-width: 54rem) {
+      #about > .wrap { min-height: 0; padding-block: 2rem 3rem; display: block; }
+      .timeline { position: relative; display: block; margin-top: 2rem; }
+      .timeline::before { inset: 1.5rem auto 1.5rem 1.5rem; width: 1px; height: auto; transform: none; }
+      .timeline li { position: relative; display: block; }
+      .timeline .origin { display: flex; }
+      .timeline .origin svg { padding: .2rem; }
+      .timeline .milestone { display: grid; grid-template-columns: 3rem 1fr min(33vw, 12rem); grid-template-rows: auto auto; column-gap: .6rem; row-gap: .25rem; padding-block: 1.1rem; text-align: left; }
+      .timeline .marker { grid-column: 1; grid-row: 1 / 3; justify-self: center; align-items: center; background: none; height: var(--dot); }
+      .timeline .marker::after { transform: none; }
+      .year { align-self: end; }
+      .position { align-self: start; white-space: normal; text-align: left; }
+      .milestone-art { grid-row: 1 / 3; grid-column: 3; height: auto; justify-items: center; }
+      .milestone-art img, .milestone-art .boulder { width: 100%; }
+      .milestone-art .cires { width: 3rem; }
+      .milestone-art .pdc { width: 4.25rem; }
+      .timeline .present { flex-direction: row; justify-content: start; gap: .6rem; width: 100%; }
+      .timeline .present .marker { width: 3rem; height: var(--dot); }
+      .timeline .present .year { position: static; align-self: center; }
+      .timeline li:last-child:has([aria-expanded="true"]) { background: var(--paper); }
+      .journey-detail { position: static; text-align: left; margin: 0 0 0 3.6rem; padding-bottom: .75rem; font-size: .95rem; }
+      .journey-hint { display: none; }
+    }
     @media (max-width: 48rem) {
       :root { --bar: 6.5rem; }
       .wrap { width: 90%; }
       .bar { flex-direction: column; align-items: flex-start; justify-content: center; gap: .25rem; }
       nav { width: 100%; justify-content: space-between; column-gap: .45rem; }
       nav a { font-size: .85rem; }
+      .impact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+    }
+    @media (max-width: 32rem) {
+      nav { column-gap: .3rem; white-space: nowrap; }
+      nav a { font-size: clamp(.75rem, 3.2vw, .85rem); }
+      .impact-grid { grid-template-columns: 1fr; }
+      .motion-toggle { padding: .65rem; min-width: 2.75rem; min-height: 2.75rem; justify-content: center; }
+      .motion-toggle span { position: absolute; clip-path: inset(50%); }
+    }
+    @media (max-width: 23.75rem) {
+      :root { --bar: 7.75rem; }
+      nav { display: grid; grid-template-columns: repeat(3, auto); }
+      nav a { padding-block: .5rem; font-size: .85rem; }
     }
     @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   </style>
@@ -44,10 +224,10 @@
       <a class="name" href="#intro">Aravindh Saravanan</a>
       <nav aria-label="Portfolio sections">
         <a href="#impact">Impact</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
+        <a href="#about">About Me</a>
+        <a href="#expertise">Expertise</a>
         <a href="#testimonials">Testimonials</a>
-        <a href="#resume">Résumé</a>
+        <a hidden href="#resume">Résumé</a>
       </nav>
     </div>
   </header>
@@ -60,20 +240,502 @@
       </div>
     </section>
     <section class="chapter" id="impact" aria-labelledby="impact-title">
-      <div class="wrap"><h2 id="impact-title">Impact</h2></div>
+      <div class="wrap chapter-layout">
+        <h2 id="impact-title">Impact</h2>
+        <div class="impact-grid">
+          <article class="impact-item">
+            <h3>$1.4M ARR</h3>
+            <p>Ran 40+ A/B tests across 50,000+ businesses, with 14 winning experiments.</p>
+          </article>
+          <article class="impact-item">
+            <h3>2× activation</h3>
+            <p>Used funnel analysis to test a post-onboarding prompt, adding $265K/year.</p>
+          </article>
+          <article class="impact-item">
+            <h3>Six-figure savings</h3>
+            <p>A/B tested a checkout redesign that cut processing costs through lower-fee payments.</p>
+          </article>
+          <article class="impact-item">
+            <h3>50% lower test budget</h3>
+            <p>Used historical data and power analysis to right-size samples without losing statistical power.</p>
+          </article>
+          <article class="impact-item">
+            <h3>+39% feature adoption</h3>
+            <p>Used funnel and cohort analysis to identify the early actions that drive adoption.</p>
+          </article>
+          <article class="impact-item">
+            <h3>3× engagement</h3>
+            <p>Engineered features that fed into a B2B engagement model to power targeted campaigns.</p>
+          </article>
+        </div>
+      </div>
     </section>
-    <section class="chapter" id="projects" aria-labelledby="projects-title">
-      <div class="wrap"><h2 id="projects-title">Projects</h2></div>
+    <section class="chapter" id="about" aria-labelledby="journey-title">
+      <div class="wrap chapter-layout">
+        <h2 id="journey-title">My Journey</h2>
+        <ol class="timeline" aria-label="My journey">
+          <li class="origin">
+            <svg role="img" aria-label="Baby" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 8C14 9 8 14 7 22a4.5 4.5 0 0 0 1 9c2 7 8 11 16 11s14-4 16-11a4.5 4.5 0 0 0 1-9C40 14 34 9 26 8"/>
+              <path d="M25 3c-7 0-8 11 0 11 5 0 5-7 0-6M18 31q6 7 12 0"/>
+              <g fill="currentColor" stroke="none"><circle cx="17" cy="24" r="1.7"/><circle cx="31" cy="24" r="1.7"/></g>
+            </svg>
+          </li>
+          <li>
+            <button class="milestone" type="button" aria-expanded="false" aria-controls="bachelors">
+              <span class="marker"></span>
+              <span class="year">2017</span>
+              <span class="position">Bachelor’s</span>
+              <span class="milestone-art"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 17 24 7l22 10-22 10zM10 21v12q14 11 28 0V21M24 17l19 9v10m-2 3 2-3 2 3"/>
+                </svg></span>
+            </button>
+            <p class="journey-detail" id="bachelors" hidden><strong>Bachelor’s.</strong> My first degree was in mechanical engineering.</p>
+          </li>
+          <li class="above">
+            <button class="milestone" type="button" aria-expanded="false" aria-controls="first-job">
+              <span class="marker"></span>
+              <span class="year">2017</span>
+              <span class="position">Data Analyst</span>
+              <span class="milestone-art"><img src="assets/journey/latentview.svg" alt="LatentView Analytics"></span>
+            </button>
+            <p class="journey-detail" id="first-job" hidden><strong>LatentView was my bullpen.</strong> I spent four years there learning the ropes, from matching company names to predicting engagement.</p>
+          </li>
+          <li class="internship">
+            <button class="milestone" type="button" aria-expanded="false" aria-controls="cires">
+              <span class="marker"></span>
+              <span class="year">Part-time</span>
+              <span class="position">Database Programmer</span>
+              <span class="milestone-art"><img class="cires" src="assets/journey/cires.svg" alt="CIRES"></span>
+            </button>
+            <p class="journey-detail" id="cires" hidden><strong>CIRES.</strong> I helped build a web form for uploading data during a three-month stint at CU Boulder.</p>
+          </li>
+          <li class="above internship">
+            <button class="milestone" type="button" aria-expanded="false" aria-controls="pdc">
+              <span class="marker"></span>
+              <span class="year">Summer</span>
+              <span class="position">Business Intelligence Intern</span>
+              <span class="milestone-art"><img class="pdc" src="assets/journey/pdc-energy.svg" alt="PDC Energy"></span>
+            </button>
+            <p class="journey-detail" id="pdc" hidden>I spent the summer at PDC Energy analyzing how plungers performed in oil wells.</p>
+          </li>
+          <li>
+            <button class="milestone" type="button" aria-expanded="false" aria-controls="masters">
+              <span class="marker"></span>
+              <span class="year">2021–2023</span>
+              <span class="position">Master’s</span>
+              <span class="milestone-art"><img class="boulder" src="assets/journey/cu-boulder.png" alt="University of Colorado Boulder"></span>
+            </button>
+            <p class="journey-detail" id="masters" hidden><strong>CU Boulder.</strong> I worked part-time while studying data science and graduated with my master’s in 2023.</p>
+          </li>
+          <li class="above">
+            <button class="milestone" type="button" aria-expanded="false" aria-controls="housecall">
+              <span class="marker"></span>
+              <span class="year">2023</span>
+              <span class="position">Data Scientist</span>
+              <span class="milestone-art"><img src="assets/journey/housecall-pro.svg" alt="Housecall Pro"></span>
+            </button>
+            <p class="journey-detail" id="housecall" hidden>I joined the product analytics team.</p>
+          </li>
+          <li>
+            <button class="present" type="button" aria-expanded="false" aria-controls="today">
+              <span class="marker"></span>
+              <span class="year">Present</span>
+            </button>
+            <p class="journey-detail" id="today" hidden>My work in product analytics has spanned growth, fintech, and SaaS products.</p>
+          </li>
+        </ol>
+        <p class="journey-hint">Hover or tap a milestone to explore.</p>
+      </div>
     </section>
-    <section class="chapter" id="skills" aria-labelledby="skills-title">
-      <div class="wrap"><h2 id="skills-title">Skills</h2></div>
+    <section class="chapter" id="expertise" aria-labelledby="expertise-title">
+      <div class="wrap chapter-layout">
+        <h2 id="expertise-title">Expertise</h2>
+        <div class="expertise-tabs" role="tablist" aria-label="Areas of expertise">
+          <button role="tab" id="tests-tab" aria-controls="tests" aria-selected="true">Experimentation</button>
+          <button role="tab" id="analytics-tab" aria-controls="analytics" aria-selected="false" tabindex="-1">Product Analytics</button>
+          <button role="tab" id="bi-tab" aria-controls="bi" aria-selected="false" tabindex="-1">Business Intelligence</button>
+          <button role="tab" id="ml-tab" aria-controls="ml" aria-selected="false" tabindex="-1">Machine Learning</button>
+        </div>
+        <div role="tabpanel" id="tests" aria-labelledby="tests-tab">
+          <details>
+            <summary><strong>Experimentation from scratch</strong><span>I built a testing framework that other product teams adopted.</span></summary>
+            <p>As the first analyst on the growth team, I introduced power analysis and sample sizing for every test. Before launch, we agreed on a baseline, a confidence threshold and how long the test would run.</p>
+          </details>
+          <details>
+            <summary><strong>Checkout redesign</strong><span>Could a different checkout flow lower payment processing costs?</span></summary>
+            <p>I tested several checkout designs, including one that separated credit and debit cards. We saw a statistically significant shift toward lower-fee debit payments, saving six figures in processing costs.</p>
+          </details>
+          <details>
+            <summary><strong>Product activation</strong><span>I tested when to introduce a financial add-on to new customers.</span></summary>
+            <p>A prompt just after onboarding lifted activation from 17% in the control group to 41%. I also tracked engagement to check whether the prompt disrupted the rest of the experience.</p>
+          </details>
+          <details>
+            <summary><strong>Half the budget, same power</strong><span>How small could we make the test and still detect the lift we cared about?</span></summary>
+            <p>I used historical data and power analysis to size the test at 14,000 businesses. That cut the planned cost in half and freed up enough budget to plan another experiment.</p>
+          </details>
+        </div>
+        <div role="tabpanel" id="analytics" aria-labelledby="analytics-tab" hidden>
+          <details>
+            <summary><strong>Misclassified payments</strong><span>How much commercial payment volume were we missing?</span></summary>
+            <p>I used regular expressions in SQL to classify nearly 99 million payment records. I found about $1 billion in commercial payments that had been misclassified, making the issue a priority for leadership.</p>
+          </details>
+          <details>
+            <summary><strong>Finding the “aha” moment</strong><span>Which early actions predicted who would keep using payments?</span></summary>
+            <p>I compared customer cohorts at each step of the payments funnel and looked for patterns across experiments. The actions that predicted long-term engagement guided changes to the activation flow that lifted feature adoption by 39%.</p>
+          </details>
+          <details>
+            <summary><strong>Early signs of churn</strong><span>What did customers who canceled in the first few months have in common?</span></summary>
+            <p>I compared onboarding, pricing and service history for a subscription product. Unresolved service requests were the strongest predictor of churn. That finding helped make the case for an ongoing retention offer.</p>
+          </details>
+          <details>
+            <summary><strong>Enrollment defaults</strong><span>How much did the default setting influence who signed up?</span></summary>
+            <p>I compared enrollment for a financial add-on under two setup flows. When customers were enrolled by default and could opt out, twice as many enrolled as when they had to opt in.</p>
+          </details>
+        </div>
+        <div role="tabpanel" id="bi" aria-labelledby="bi-tab" hidden>
+          <details>
+            <summary><strong>Forecasting churn</strong><span>By mid-month, how close could we get to the final churn number?</span></summary>
+            <p>I replaced an unstable estimate with a three-part forecast. By the middle of the month, it came within about 3% of actual month-end churn. Leadership adopted it to track churn across products.</p>
+          </details>
+          <details>
+            <summary><strong>Product metrics</strong><span>When a key metric moved, I helped explain what changed.</span></summary>
+            <p>I defined core product metrics and wrote the SQL behind the reports. When the numbers swung, I investigated what drove the change so leadership could use the findings in roadmap and revenue decisions.</p>
+          </details>
+          <details>
+            <summary><strong>Adoption dashboards</strong><span>How could teams spot unusual changes in feature usage early?</span></summary>
+            <p>I defined engagement metrics and built dashboards in Tableau and Omni to track feature usage and adoption. Teams could see when activity broke from its usual pattern and investigate the change.</p>
+          </details>
+          <details>
+            <summary><strong>Event tracking</strong><span>I set standards for how teams name and track product events.</span></summary>
+            <p>Experiments and dashboards both rely on a consistent record of what customers do. I established conventions for naming and recording those actions so teams could measure the same behavior across reports and tests.</p>
+          </details>
+        </div>
+        <div role="tabpanel" id="ml" aria-labelledby="ml-tab" hidden>
+          <details>
+            <summary><strong>B2B engagement</strong><span>I engineered features to help a team target its campaigns.</span></summary>
+            <p>I turned campaign activity, website clicks and in-person event data into features for our team’s random forest model. The model scored accounts by engagement, helping the team target campaigns that tripled engagement.</p>
+          </details>
+          <details>
+            <summary><strong>Matching company names</strong><span>How many accounts did exact name matching miss?</span></summary>
+            <p>I wrote a fuzzy matching algorithm in Python and applied it to 400,000 company names. It matched 85% more accounts than exact matching and helped identify more anonymous website visitors.</p>
+          </details>
+          <details>
+            <summary><strong>Handwriting recognition</strong><span>Could I turn photos of handwritten class notes into editable text?</span></summary>
+            <p>For a master’s project, I built a TensorFlow model that combined two convolutional neural networks with an LSTM. The networks picked out visual patterns in the handwriting, and the LSTM decoded them into a sequence of characters.</p>
+          </details>
+          <details>
+            <summary><strong>Fashion recommendations</strong><span>Which 12 items would a shopper be most likely to buy next?</span></summary>
+            <p>For a master’s project, I used purchase histories from H&amp;M to recommend products. I applied collaborative filtering with alternating least squares to find patterns across shoppers and rank items for each person.</p>
+          </details>
+        </div>
+        <a class="workflow-link" href="#workflow">Inside My Workflow ↓</a>
+      </div>
     </section>
-    <section class="chapter" id="testimonials" aria-labelledby="testimonials-title">
-      <div class="wrap"><h2 id="testimonials-title">Testimonials</h2></div>
+    <section class="chapter" id="workflow" data-parent="expertise" aria-labelledby="workflow-title">
+      <div class="wrap chapter-layout">
+        <h2 id="workflow-title">Inside My Workflow</h2>
+        <div class="workflow">
+          <button aria-controls="question" aria-expanded="true">Question the question</button>
+          <div class="workflow-answer" id="question">
+            <h3>What would we do differently if we knew the answer?</h3>
+            <p>Before I write any SQL, I ask the team to walk me through the decision. Then I use Claude as a sounding board to challenge my assumptions and come up with other explanations worth testing.</p>
+          </div>
+          <button aria-controls="business" aria-expanded="false">Understand the business</button>
+          <div class="workflow-answer" id="business" hidden>
+            <h3>What does this look like to a customer?</h3>
+            <p>I walk through the product and ask the team about the rules behind each step. Take enrollment. Did a customer choose to sign up, or was the box already checked? The same metric can tell two very different stories.</p>
+          </div>
+          <button aria-controls="explore" aria-expanded="false">Get to know the data</button>
+          <div class="workflow-answer" id="explore" hidden>
+            <h3>What does one row actually represent?</h3>
+            <p>When a table has little documentation, I use Claude Code to explore which values appear together across columns. Then I trace individual records to check my interpretation. One payment can have several attempts.</p>
+          </div>
+          <button aria-controls="method" aria-expanded="false">Choose the method</button>
+          <div class="workflow-answer" id="method" hidden>
+            <h3>What’s the simplest way to find out?</h3>
+            <p>If I want to see where customers drop off, I start with a funnel. If I want to know whether a new prompt would bring them back, I’d test it against a control group.</p>
+          </div>
+          <button aria-controls="verify" aria-expanded="false">Challenge my own work</button>
+          <div class="workflow-answer" id="verify" hidden>
+            <h3>Can I get the same number a different way?</h3>
+            <p>I write the analysis, then ask Claude Code to run independent checks in parallel. I compare totals, break them down by segment and trace any discrepancies back to individual records before I share a result.</p>
+          </div>
+          <button aria-controls="decision" aria-expanded="false">Make a recommendation</button>
+          <div class="workflow-answer" id="decision" hidden>
+            <h3>Would I ship it?</h3>
+            <p>I lead with what I’d do next and explain the trade-offs. If a prompt lifts activation, I also want to know whether it gets in the way of what customers came to do.</p>
+          </div>
+          <button aria-controls="monitor" aria-expanded="false">Follow up after launch</button>
+          <div class="workflow-answer" id="monitor" hidden>
+            <h3>Did the improvement last?</h3>
+            <p>I revisit the metrics after rollout to see whether the gains hold. I also build automated checks for missing values and unusual swings in volume so the team can catch a broken refresh before acting on it.</p>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="chapter" id="resume" aria-labelledby="resume-title">
+    <section class="chapter" id="tools" data-parent="expertise" aria-labelledby="tools-title">
+      <div class="wrap chapter-layout">
+        <h2 id="tools-title">My Tools</h2>
+        <ul class="tool-cloud">
+          <li><span class="tool-logo"><img src="assets/tools/python.svg" alt="">Python</span></li>
+          <li><span class="tool-logo"><img class="wordmark" src="assets/tools/snowflake.svg" alt="Snowflake"></span></li>
+          <li><span class="tool-logo"><img class="wordmark" src="assets/tools/amplitude.svg" alt="Amplitude"></span></li>
+          <li><span class="tool-logo"><img class="wordmark" src="assets/tools/claude.svg" alt="Claude"></span></li>
+          <li><span class="tool-logo">
+            <svg aria-hidden="true" viewBox="0 0 40 42" fill="none" stroke="#306a91" stroke-width="2.6" stroke-linejoin="round">
+              <ellipse cx="20" cy="8" rx="16" ry="5.5"/>
+              <path d="M4 8v25c0 7.5 32 7.5 32 0V8M4 16c0 7.5 32 7.5 32 0M4 24.5c0 7.5 32 7.5 32 0"/>
+            </svg>SQL
+          </span></li>
+          <li><span class="tool-logo"><img class="wordmark" src="assets/tools/tableau.svg" alt="Tableau"></span></li>
+          <li><span class="tool-logo"><img class="scikit" src="assets/tools/scikit-learn.svg" alt="scikit-learn"></span></li>
+          <li><span class="tool-logo"><img src="assets/tools/github-icon.svg" alt="">GitHub</span></li>
+          <li><span class="tool-logo"><img class="hive" src="assets/tools/hive.svg" alt="">Apache Hive</span></li>
+          <li><span class="tool-logo"><img class="oracle" src="assets/tools/oracle.svg" alt="Oracle"></span></li>
+          <li><span class="tool-logo"><img src="assets/tools/microsoft-power-bi.svg" alt="">Power BI</span></li>
+          <li><span class="tool-logo"><img src="assets/tools/chatgpt.svg" alt="">ChatGPT</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="chapter chapter-layout" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="wrap testimonials-heading">
+        <h2 id="testimonials-title">Testimonials</h2>
+        <button class="motion-toggle" type="button" hidden><span>Pause</span></button>
+      </div>
+      <div class="quote-cloud">
+        <div class="quote-row" role="group" aria-label="Testimonial row 1" tabindex="0">
+          <div class="quote-track">
+            <div class="quote-set">
+              <blockquote class="strong">“Phenomenal presentation and analysis. So much opportunity.”</blockquote>
+              <blockquote>“I always appreciate the rigor and focus you bring to your work.”</blockquote>
+              <blockquote class="highlight">“You do a really good job of bringing rigor to both your code and your analysis… Your documentation is also top-notch.”</blockquote>
+              <blockquote class="small">“… analysis was a valuable asset …”</blockquote>
+              <blockquote class="highlight">“He is extremely meticulous in his approach and has an innate desire to learn the business side of things before jumping into analysis.”</blockquote>
+              <blockquote>“Great work peeling the onion for the deep dive.”</blockquote>
+              <blockquote>“His ability to work through the crisis and develop new ways to achieve the targets were always inspiring.”</blockquote>
+            </div>
+          </div>
+        </div>
+        <div class="quote-row" role="group" aria-label="Testimonial row 2" tabindex="0">
+          <div class="quote-track">
+            <div class="quote-set">
+              <blockquote class="featured">“Rapid Learner”</blockquote>
+              <blockquote class="strong">“.. you explain complex concepts in a simple way...”</blockquote>
+              <blockquote class="small">“PUMPED!”</blockquote>
+              <blockquote class="highlight">“Really great work! And the deck was super clear (I read it in advance &amp; had no notes &amp; no questions!)”</blockquote>
+              <blockquote>“He continuously leads his team members in the right direction and shares his valuable insights whenever needed.”</blockquote>
+              <blockquote class="small">“'Diligent' is the word I can think of when it comes to Aravindh.”</blockquote>
+              <blockquote>“His attention to details, as well as his ability to quickly learn the business helped him excel at each task assigned to him.”</blockquote>
+            </div>
+          </div>
+        </div>
+        <div class="quote-row" role="group" aria-label="Testimonial row 3" tabindex="0">
+          <div class="quote-track">
+            <div class="quote-set">
+              <blockquote class="strong">“I used to call Aravindh 'The Wall' of the team – completely dependable and committed to excellence.”</blockquote>
+              <blockquote class="small">“… handles responsibilities well …”</blockquote>
+              <blockquote class="highlight">“His curiosity goes beyond just looking for patterns in data and will take him places!”</blockquote>
+              <blockquote>“For diving in and improving process, data rigor, and increasing speed to insights.”</blockquote>
+              <blockquote class="small">“… strong accuracy,  a big improvement over the old one …”</blockquote>
+              <blockquote class="strong">“I highly recommend Aravindh and would love to work with him again.”</blockquote>
+              <blockquote class="small">“He was well-renowned in the team for his attention to details.”</blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section hidden class="chapter" id="resume" aria-labelledby="resume-title">
       <div class="wrap"><h2 id="resume-title">Résumé</h2></div>
     </section>
   </main>
+  <script>
+    // Highlight the chapter crossing the middle of the reading area.
+    const chapterLinks = document.querySelectorAll('nav a:not([hidden])');
+    const currentChapter = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        const id = target.dataset.parent || target.id;
+        for (const link of chapterLinks) {
+          if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }
+    }, { rootMargin: '-49% 0px -49% 0px' });
+    document.querySelectorAll('main section:not([hidden])').forEach(section => currentChapter.observe(section));
+
+    const expertiseTabs = [...document.querySelectorAll('.expertise-tabs button')];
+    function selectExpertise(selected) {
+      for (const tab of expertiseTabs) {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', active);
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+      }
+    }
+    expertiseTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectExpertise(tab));
+      tab.addEventListener('keydown', event => {
+        const count = expertiseTabs.length;
+        const next = { ArrowRight: (index + 1) % count, ArrowLeft: (index + count - 1) % count, Home: 0, End: count - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        selectExpertise(expertiseTabs[next]);
+        expertiseTabs[next].focus();
+      });
+    });
+
+    const workflowSteps = document.querySelectorAll('.workflow button');
+    const compactWorkflow = window.matchMedia('(max-width: 48rem)');
+    function showWorkflowStep(selected) {
+      for (const step of workflowSteps) {
+        const open = step === selected;
+        step.setAttribute('aria-expanded', open);
+        step.setAttribute('aria-disabled', open && !compactWorkflow.matches);
+        document.getElementById(step.getAttribute('aria-controls')).hidden = !open;
+      }
+    }
+    for (const step of workflowSteps) {
+      step.addEventListener('click', () => {
+        const close = compactWorkflow.matches && step.getAttribute('aria-expanded') === 'true';
+        showWorkflowStep(close ? null : step);
+      });
+    }
+    function syncWorkflow() {
+      showWorkflowStep(document.querySelector('.workflow [aria-expanded="true"]') || workflowSteps[0]);
+    }
+    syncWorkflow();
+    compactWorkflow.addEventListener('change', syncWorkflow);
+
+    const timeline = document.querySelector('.timeline');
+    const milestones = timeline.querySelectorAll('button');
+    let pinned = null;
+
+    function showMilestone(active) {
+      for (const button of milestones) {
+        const detail = document.getElementById(button.getAttribute('aria-controls'));
+        button.setAttribute('aria-expanded', button === active);
+        detail.hidden = button !== active;
+      }
+    }
+    for (const button of milestones) {
+      button.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' && matchMedia('(min-width: 54.01rem)').matches) showMilestone(button);
+      });
+      button.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse' && !button.matches(':focus-visible')) showMilestone(pinned);
+      });
+      button.addEventListener('focus', () => {
+        if (button.matches(':focus-visible')) showMilestone(button);
+      });
+      button.addEventListener('click', () => {
+        pinned = pinned === button ? null : button;
+        showMilestone(pinned);
+      });
+    }
+    timeline.addEventListener('focusout', event => {
+      if (!timeline.contains(event.relatedTarget)) showMilestone(pinned);
+    });
+    function closeMilestone() {
+      pinned = null;
+      showMilestone(null);
+    }
+    document.addEventListener('click', event => {
+      if (!timeline.contains(event.target)) closeMilestone();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMilestone();
+    });
+
+    const cloud = document.querySelector('.quote-cloud');
+    const toggle = document.querySelector('.motion-toggle');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!reducedMotion.matches) {
+      const toolsEntrance = new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('arrived');
+        observer.disconnect();
+      });
+      toolsEntrance.observe(document.querySelector('.tool-cloud'));
+    }
+    let paused = reducedMotion.matches;
+    let visible = false;
+    let frame, lastTime;
+
+    const rows = Array.from(cloud.children, (row, index) => {
+      const set = row.querySelector('.quote-set');
+      // Keep the accessible set in the middle so swiping works in both directions.
+      for (const side of ['before', 'after']) {
+        const copy = set.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        set[side](copy);
+      }
+      const state = { row, speed: [26, 22, 29][index], resumeAt: 0 };
+      function measure() {
+        const width = set.getBoundingClientRect().width;
+        const progress = state.width ? state.position / state.width : 1 - row.clientWidth * .05 / width;
+        state.width = width;
+        state.position = progress * width;
+        row.scrollLeft = state.position;
+        state.rendered = row.scrollLeft;
+      }
+      measure();
+      new ResizeObserver(measure).observe(set);
+      row.addEventListener('pointermove', event => {
+        if (event.pointerType === 'mouse') state.hovered = true;
+      });
+      row.addEventListener('pointerleave', () => state.hovered = false);
+      row.addEventListener('pointerdown', () => state.held = true);
+      for (const event of ['pointerup', 'pointercancel', 'pointerleave']) {
+        row.addEventListener(event, () => state.held = false);
+      }
+      row.addEventListener('scroll', () => {
+        if (row.scrollLeft === state.rendered) return;
+        state.position = state.rendered = row.scrollLeft;
+        state.resumeAt = performance.now() + 2500;
+      });
+      return state;
+    });
+
+    function advance(now) {
+      const seconds = Math.min(now - lastTime, 100) / 1000;
+      lastTime = now;
+      for (const state of rows) {
+        const { row, width } = state;
+        if (state.hovered || state.held || row.matches(':focus-visible') || now < state.resumeAt) continue;
+        // Retain fractional pixels between frames, even when scrollLeft rounds.
+        state.position += state.speed * seconds;
+        if (state.position >= 2 * width) state.position -= width;
+        if (state.position < width * .5) state.position += width;
+        row.scrollLeft = state.position;
+        state.rendered = row.scrollLeft;
+      }
+      frame = requestAnimationFrame(advance);
+    }
+
+    function updateMotion() {
+      cancelAnimationFrame(frame);
+      if (visible && !paused) {
+        lastTime = performance.now();
+        frame = requestAnimationFrame(advance);
+      }
+      toggle.classList.toggle('play', paused);
+      toggle.querySelector('span').textContent = paused ? 'Play' : 'Pause';
+      toggle.setAttribute('aria-label', paused ? 'Play testimonials' : 'Pause testimonials');
+    }
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      updateMotion();
+    });
+    reducedMotion.addEventListener('change', () => {
+      paused = reducedMotion.matches;
+      updateMotion();
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateMotion();
+    }).observe(cloud);
+  </script>
 </body>
 </html>
