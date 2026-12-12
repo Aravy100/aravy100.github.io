@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="226 225 804 804">
+  <style>
+    .face { fill: #030303; }
+    .fold { fill: #454547; }
+    .sweep { fill: #aaa9ab; }
+    @media (prefers-color-scheme: dark) {
+      .face { fill: #f6f7f6; }
+      .fold { fill: #909092; }
+      .sweep { fill: #656567; }
+    }
+  </style>
+  <path class="face" fill-rule="evenodd" d="M227 1028 627 225 1029 1028H794L699 846H566L454 1028ZM500 794 628 513 718 730Z"/>
+  <path class="fold" d="M699 846 757 771 874 1028H794Z"/>
+  <path class="sweep" d="M227 1028 500 794 862 685 868 696 566 846Z"/>
+</svg>

@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Aravindh Saravanan’s personal portfolio in data science and product analytics.">
-  <title>Aravy · Data scientist</title>
+  <title>Aravy</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/aravy.svg">
   <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     // Resolve the local theme before CSS paints, even when storage is disabled.
@@ -111,7 +112,8 @@
     .wrap { width: min(86%, 1120px); margin-inline: auto; }
     header { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--border); }
     .bar { min-height: calc(var(--bar) - 1px); display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.5rem); }
-    .name { font-size: 1.1875rem; font-weight: 700; letter-spacing: -.025em; color: var(--ink); text-decoration: none; margin-right: auto; }
+    .name { display: inline-flex; align-items: center; gap: .5em; font-size: 1.1875rem; font-weight: 700; letter-spacing: -.025em; color: var(--ink); text-decoration: none; margin-right: auto; }
+    .name img { width: 1.55em; height: 1.55em; flex: none; }
     nav { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 2rem); }
     nav a { padding-block: .65rem; font-size: .9375rem; color: var(--secondary); font-weight: 500; text-decoration: none; }
     nav a:hover, nav a[aria-current="location"], .name:hover { color: var(--accent-hover); text-decoration: underline; }
@@ -558,7 +560,8 @@
     @media (max-width: 48rem) {
       :root { --bar: 6.5rem; --page-inset: 3rem; --heading-gap: 2rem; }
       .wrap { width: 90%; }
-      .name { font-size: 1rem; }
+      .name { font-size: min(1rem, 3.9vw); gap: .4em; }
+      .name img { width: 1.4em; height: 1.4em; }
       .get-in-touch { font-size: .8125rem; min-height: 38px; padding: .45rem .8rem; }
       .bar { column-gap: .5rem; }
       nav { grid-column: 1 / -1; justify-content: space-between; gap: .25rem; }
@@ -589,11 +592,14 @@
       .hero-action { padding-inline: .85rem; font-size: .9375rem; }
       .hero-actions { gap: .625rem; }
     }
+    @media (max-width: 25rem) {
+      .get-in-touch { padding-inline: .5rem; }
+      .bar { column-gap: .3rem; }
+    }
     @media (max-width: 23rem) {
       .hero-action { flex-basis: 100%; }
-      .name { font-size: .82rem; }
-      .get-in-touch { padding-inline: .5rem; font-size: .75rem; }
-      .bar { column-gap: .3rem; }
+      .name { font-size: min(.875rem, 3.8vw); }
+      .get-in-touch { font-size: .75rem; }
       #theme-toggle { width: 36px; height: 36px; }
       .testimonials-heading { flex-wrap: wrap; }
       .timeline .milestone { column-gap: .25rem; }
@@ -605,7 +611,7 @@
 <body>
   <header>
     <div class="wrap bar">
-      <a class="name" href="#intro">Aravindh Saravanan</a>
+      <a class="name" href="#intro"><img src="assets/aravy.svg" width="30" height="30" alt="">Aravindh Saravanan</a>
       <nav aria-label="Portfolio sections">
         <a href="#impact">Impact</a>
         <a href="#about">About Me</a>
