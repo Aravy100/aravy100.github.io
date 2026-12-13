@@ -234,8 +234,6 @@
     .hero-links { display: flex; gap: 2.25rem; margin-top: clamp(1.2rem, 2.7svh, 1.65rem); font-weight: 500; }
     .hero-links a { display: inline-flex; align-items: center; gap: .3rem; }
     .hero-links svg { width: 1em; height: 1em; }
-    #resume-status { font-size: .9375rem; color: var(--secondary); }
-    #resume-status:not(:empty) { margin-top: .65rem; }
     .hero-stats { display: grid; grid-auto-rows: 1fr; gap: clamp(1rem, 3.3svh, 1.55rem); margin: 0; padding: 0; list-style: none; container-type: inline-size; }
     .hero-stats li {
       display: flex;
@@ -260,6 +258,50 @@
     .stat-copy { display: grid; gap: .3em; font-size: min(3.88cqi, 1.25rem); color: var(--secondary); letter-spacing: -.02em; line-height: 1.3; position: relative; padding-left: 6cqi; }
     .stat-copy::before { content: ''; position: absolute; inset: 9% auto 9% 0; width: 1px; background: color-mix(in srgb, var(--accent) 45%, var(--border)); }
     .stat-copy strong { font-size: min(9.3cqi, 3.125rem); color: var(--ink); line-height: 1; letter-spacing: -.045em; }
+    .hero-affiliations {
+      display: grid;
+      gap: 16px;
+      margin: clamp(18px, 3svh, 28px) 5.5% 0;
+      padding: clamp(16px, 2.5svh, 24px) 0 0;
+      border-top: 1px solid var(--border);
+      list-style: none;
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+    .hero-affiliations button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 44px;
+      /* Center the 36px marks on the metric icons above. */
+      padding: 0 max(0px, calc(8.15% - 18px));
+      border: 0;
+      background: none;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .hero-affiliations button::after {
+      content: '';
+      margin-left: auto;
+      width: 7px;
+      height: 7px;
+      flex: none;
+      border-top: 1.5px solid;
+      border-right: 1.5px solid;
+      transform: rotate(45deg);
+      color: var(--secondary);
+    }
+    .hero-affiliations button:is(:hover, :focus-visible) { color: var(--accent); }
+    .hero-affiliations button:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .2em; }
+    .hero-affiliations img { flex: none; object-fit: contain; }
+    .hero-affiliations .hcp-logo { filter: url(#hcp-transparent); }
+    .hero-affiliations small { display: block; font-size: .875rem; color: var(--secondary); }
+    @media (max-width: 28rem) {
+      .hero-affiliations { margin-inline: 0; font-size: .9375rem; }
+      .hero-affiliations button { padding-inline: 0 4px; }
+    }
     /* Shared chapter frame. The title stays fixed as the content below it expands. */
     .chapter { border-top: 1px solid var(--border); }
     .chapter-layout {
@@ -270,6 +312,12 @@
       grid-template-rows: auto 1fr;
       row-gap: var(--heading-gap);
       align-items: center;
+    }
+    .chapter-layout h2 { font-size: clamp(2.25rem, 3.75vw, 3rem); }
+    #tools > .chapter-layout, #about > .chapter-layout, #testimonials {
+      --heading-gap: clamp(3.375rem, 6vw, 5.25rem);
+      min-height: 0;
+      padding-block: clamp(3rem, 5vw, 4.5rem);
     }
     #impact, #testimonials { background: var(--subtle); }
     #workflow { background: var(--paper); }
@@ -291,11 +339,13 @@
     .impact-item { container-type: inline-size; }
     .impact-item h3 { margin: 0; color: var(--accent); font-size: min(2rem, 8.45cqi); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; white-space: nowrap; }
     .impact-item p { margin-top: .75rem; max-width: 34ch; color: var(--secondary); text-wrap: pretty; }
-    #about > .wrap { position: relative; min-height: max(37rem, var(--page-height) - 1px); }
-    .timeline { --dot: .875rem; --stem: clamp(1.5rem, 5svh, 4rem); --rule: var(--secondary); position: absolute; inset: 0; display: grid; grid-template-columns: 3rem repeat(6, minmax(0, 1fr)) 3rem; margin: 0; padding: 0; list-style: none; }
+    /* Mirror the heading row below the timeline to keep the axis centered. */
+    #about > .wrap { position: relative; grid-template-rows: 1fr auto 1fr; }
+    #journey-title { justify-self: start; }
+    .timeline { --dot: .875rem; --stem: 1.5rem; --rule: var(--secondary); position: relative; display: grid; grid-template-columns: 3rem repeat(6, minmax(0, 1fr)) 3rem; grid-template-rows: 1fr 1fr; grid-auto-flow: column; margin: 0; padding: 0; list-style: none; }
     .timeline::before { content: ''; position: absolute; inset: 50% 1.5rem auto; height: 2px; transform: translateY(-50%); background: var(--rule); }
     .timeline li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: center; min-width: 0; }
-    .timeline button { position: relative; display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; }
+    .timeline button { position: relative; display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; }
     .timeline button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
     .timeline .origin svg { position: relative; width: 3rem; height: 3rem; color: var(--accent); background: var(--paper); padding-right: .3rem; }
     .milestone { width: 100%; min-width: 0; }
@@ -303,9 +353,9 @@
     .marker::after { content: ''; box-sizing: border-box; width: var(--dot); height: var(--dot); border: 2px solid var(--accent); border-radius: 50%; background: var(--paper); transform: translateY(-50%); }
     .year { font-size: clamp(.875rem, 1.2vw, 1rem); font-weight: 500; color: var(--secondary); }
     .position { font: 600 clamp(1.125rem, 1.75vw, 1.5rem)/1.25 Inter, sans-serif; letter-spacing: -.035em; text-align: center; color: var(--accent); white-space: nowrap; }
-    .milestone-art { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; height: clamp(3.25rem, 7.5svh, 4.75rem); width: 100%; }
+    .milestone-art { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; height: 3.5rem; width: 100%; }
     .milestone-art img { width: min(17.5vw, 14.5rem); }
-    .milestone-art .boulder { width: min(16vw, 24svh, 12.5rem); }
+    .milestone-art .boulder { width: min(16vw, 10.5rem); }
     .internship .position { font-size: clamp(.94rem, 1.35vw, 1.125rem); }
     .milestone-art .cires { width: min(5.5vw, 4rem); }
     .milestone-art .pdc { width: min(7vw, 5.5rem); }
@@ -315,20 +365,46 @@
     .timeline .present .marker::after { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 .35rem var(--subtle); }
     .timeline .present .year { color: var(--accent); position: absolute; top: calc(50% + 1.25rem); }
     .timeline .present { width: 3rem; height: 3rem; justify-content: center; }
-    .journey-detail, .journey-hint { position: absolute; inset: auto 0 clamp(1.25rem, 6svh, 6rem); margin-inline: auto; max-width: 50rem; text-align: center; text-wrap: balance; color: var(--secondary); }
+    .journey-detail { color: var(--secondary); text-wrap: pretty; }
     .journey-detail strong { color: var(--accent); font-weight: 600; }
-    .journey-hint { color: var(--secondary); font-size: .9rem; }
+    .journey-hint { position: absolute; inset: auto 0 2rem; text-align: center; color: var(--secondary); font-size: .9rem; }
     .timeline:has([aria-expanded="true"]) + .journey-hint { display: none; }
     @media (min-width: 54.01rem) {
-      /* Anchor every stem to the midpoint, independent of the height of its label. */
-      .timeline .milestone { top: 50%; align-self: start; width: max-content; min-width: 100%; }
+      /* Upper milestones set the height from the top logo to the axis. */
+      .timeline li { position: relative; grid-row: 1 / -1; align-self: center; }
+      .timeline li.above { grid-row: 1; align-self: end; }
+      .timeline li:not(.above):has(.milestone) { top: 50%; align-self: start; }
+      .timeline .milestone { width: max-content; min-width: 100%; }
       .milestone-art { width: max-content; grid-template-columns: auto; min-height: max-content; }
       .above .milestone-art { margin-bottom: .35rem; }
       .milestone-art:has(.boulder) { height: auto; }
-      .internship { --stem: clamp(1rem, 3.25svh, 2.5rem); }
+      .internship { --stem: 1rem; }
       .internship .milestone-art { height: 2.25rem; }
-      .timeline .above .milestone { flex-direction: column-reverse; transform: translateY(-100%); }
+      .timeline .above .milestone { flex-direction: column-reverse; }
       .above .marker::after { align-self: end; transform: translateY(50%); }
+      .timeline li:has([aria-expanded="true"]) { z-index: 1; }
+      /* The wide Housecall Pro button can reach the Present dot. */
+      .timeline li:last-child { z-index: 2; }
+      .journey-detail {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 50%;
+        transform: translateX(calc(-50% + var(--shift, 0px)));
+        width: 21rem;
+        padding: .5rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: 0 4px 14px rgb(16 44 29 / 6%);
+        font-size: .9375rem;
+        line-height: 1.45;
+      }
+      .above .journey-detail { top: auto; bottom: calc(100% + 12px); }
+      #today { top: calc(100% + 2rem); width: min(14rem, 19vw); }
+      /* Bridge the gap so the pointer can move from the logo onto its text. */
+      .journey-detail::before { content: ''; position: absolute; inset: -14px 0 auto; height: 14px; }
+      .above .journey-detail::before { top: auto; bottom: -14px; }
+      #first-job, #masters { width: min(27rem, 50vw); }
     }
     @media (prefers-reduced-motion: no-preference) {
       @keyframes present-pulse { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 30%, transparent); } to { box-shadow: 0 0 0 .75rem transparent; } }
@@ -336,7 +412,6 @@
       .milestone-art { transition: transform .2s ease; }
       .timeline button[aria-expanded="true"] .milestone-art { transform: scale(1.06); }
     }
-    #testimonials { min-height: var(--page-height); }
     .testimonials-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
     .motion-toggle { display: flex; align-items: center; gap: .5rem; background: transparent; border: 1px solid var(--accent); border-radius: var(--radius); padding: .65rem 1rem; color: var(--accent); font: 500 .9rem/1.3 Inter, sans-serif; cursor: pointer; }
     .motion-toggle[hidden] { display: none; }
@@ -344,7 +419,7 @@
     .motion-toggle.play::before { width: 0; height: 0; border: .4rem solid transparent; border-left: .6rem solid; border-right: 0; }
     .motion-toggle:hover { background: var(--surface); }
     .motion-toggle:focus-visible, .quote-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .quote-cloud { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 10svh, 8rem); }
+    .quote-cloud { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 2.6vw, 2.5rem); }
     .quote-row { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;  }
     .quote-row::-webkit-scrollbar { display: none; }
     .quote-track, .quote-set { display: flex; align-items: center; width: max-content; }
@@ -381,8 +456,8 @@
     .workflow-answer h3 { margin: 0 0 1.25rem; color: var(--accent); font: 600 clamp(1.5rem, 2.4vw, 2rem)/1.25 Inter, sans-serif; letter-spacing: -.04em; text-wrap: balance; }
     .workflow-answer p { max-width: 48ch; color: var(--secondary); }
 
-    .tool-cloud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: clamp(2.5rem, 11svh, 9rem); padding: 0; margin: 0; list-style: none; }
-    .tool-cloud li { --offset: -12%; display: grid; place-items: center; height: clamp(2.5rem, 4.6vh, 3.25rem); position: relative; left: var(--offset); }
+    .tool-cloud { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: clamp(2.75rem, 4.5vw, 4rem); padding: 0; margin: 0; list-style: none; }
+    .tool-cloud li { --offset: -12%; display: grid; place-items: center; height: 3rem; position: relative; left: var(--offset); }
     .tool-cloud li:nth-child(n+5):nth-child(-n+8) { --offset: 14%; }
     .tool-cloud li:nth-child(n+9) { --offset: -7%; }
     .tool-logo { display: flex; align-items: center; justify-content: center; gap: .4em; font-size: min(2.1vw, 1.7rem); font-weight: 600; letter-spacing: -.04em; color: var(--ink); }
@@ -535,8 +610,9 @@
       #expertise summary span { grid-column: 1 / -1; }
     }
     @media (max-width: 54rem) {
-      #about > .wrap { min-height: 0; padding-block: 2rem 3rem; display: block; }
-      .timeline { position: relative; display: block; margin-top: 2rem; }
+      .impact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+      #about > .wrap { grid-template-rows: auto auto; }
+      .timeline { display: block; }
       .timeline::before { inset: 1.5rem auto 1.5rem 1.5rem; width: 1px; height: auto; transform: none; }
       .timeline li { position: relative; display: block; }
       .timeline .origin { display: flex; }
@@ -554,7 +630,7 @@
       .timeline .present .marker { width: 3rem; height: var(--dot); }
       .timeline .present .year { position: static; align-self: center; }
       .timeline li:last-child:has([aria-expanded="true"]) { background: var(--paper); }
-      .journey-detail { position: static; text-align: left; margin: 0 0 0 3.6rem; padding-bottom: .75rem; font-size: 17px; }
+      .journey-detail { margin-left: 3.6rem; padding-bottom: .75rem; }
       .journey-hint { display: none; }
     }
     @media (max-width: 48rem) {
@@ -573,7 +649,6 @@
       .opportunities .label { font-size: .72rem; }
       .hero-stats li { border-radius: 12px; }
       .stat-copy { font-size: clamp(.875rem, 3.88cqi, 1.25rem); }
-      .impact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
       .tool-cloud { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem .75rem; }
       .tool-cloud li:nth-child(n) { left: 0; height: 3.5rem; }
       .tool-logo { font-size: clamp(.875rem, 3.45vw, 1.25rem); }
@@ -614,8 +689,8 @@
       <a class="name" href="#intro"><img src="assets/aravy.svg" width="30" height="30" alt="">Aravindh Saravanan</a>
       <nav aria-label="Portfolio sections">
         <a href="#impact">Impact</a>
-        <a href="#about">About Me</a>
         <a href="#expertise">Expertise</a>
+        <a href="#about">About Me</a>
         <a href="#testimonials">Testimonials</a>
       </nav>
       <a class="get-in-touch" href="#contact">Get in touch</a>
@@ -664,43 +739,67 @@
             <a class="hero-action" href="#about">About me</a>
           </div>
           <div class="hero-links">
-            <a id="resume-link" href="resume.pdf" target="_blank" rel="noopener">Resume
+            <a id="resume-link" href="https://drive.google.com/file/d/1ceQkHNTyECiLXnSMKF60Axo97FH0Apn-/view?usp=sharing" target="_blank" rel="noopener">Resume
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17 17 3M5 3h12v12"/></svg>
             </a>
             <a href="https://www.linkedin.com/in/aravy/" target="_blank" rel="noopener">LinkedIn
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17 17 3M5 3h12v12"/></svg>
             </a>
           </div>
-          <p id="resume-status" role="status"></p>
         </div>
-        <ul class="hero-stats" aria-label="Career highlights">
-          <li>
-            <span class="stat-icon" aria-hidden="true">
-              <svg viewBox="0 0 28 28" fill="none" stroke="currentColor">
-                <rect x="2" y="6.5" width="24" height="18.5" rx="2.5"/>
-                <path d="M9.5 6.5V4.7a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v1.8M2 11.5c0 1.5 1 2.2 2.5 2.2h7.7v.7a1.8 1.8 0 0 0 3.6 0v-.7h7.7c1.5 0 2.5-.7 2.5-2.2"/>
-              </svg>
-            </span>
-            <span class="stat-copy"><strong>7+ years</strong>in analytics &amp; data science</span>
-          </li>
-          <li>
-            <span class="stat-icon" aria-hidden="true">
-              <svg viewBox="0 0 28 28" fill="none" stroke="currentColor">
-                <path d="M9 2.5h10M10.5 2.5v9L3 23a1.6 1.6 0 0 0 1.4 2.5h19.2A1.6 1.6 0 0 0 25 23l-7.5-11.5v-9M7 17h14"/>
-                <circle cx="14" cy="20.5" r=".9" fill="currentColor" stroke="none"/>
-              </svg>
-            </span>
-            <span class="stat-copy"><strong>40+</strong>A/B tests &amp; product experiments</span>
-          </li>
-          <li>
-            <span class="stat-icon" aria-hidden="true">
-              <svg viewBox="0 0 28 28" fill="none" stroke="currentColor">
-                <path d="m14 2 12 6-12 6L2 8 14 2Zm-10 11-2 1 12 6 12-6-2-1M4 19l-2 1 12 6 12-6-2-1"/>
-              </svg>
-            </span>
-            <span class="stat-copy"><strong>30+</strong>end-to-end analytics projects</span>
-          </li>
-        </ul>
+        <div class="hero-highlights">
+          <ul class="hero-stats" aria-label="Career highlights">
+            <li>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor">
+                  <rect x="2" y="6.5" width="24" height="18.5" rx="2.5"/>
+                  <path d="M9.5 6.5V4.7a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v1.8M2 11.5c0 1.5 1 2.2 2.5 2.2h7.7v.7a1.8 1.8 0 0 0 3.6 0v-.7h7.7c1.5 0 2.5-.7 2.5-2.2"/>
+                </svg>
+              </span>
+              <span class="stat-copy"><strong>7+ years</strong>in analytics &amp; data science</span>
+            </li>
+            <li>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor">
+                  <path d="M9 2.5h10M10.5 2.5v9L3 23a1.6 1.6 0 0 0 1.4 2.5h19.2A1.6 1.6 0 0 0 25 23l-7.5-11.5v-9M7 17h14"/>
+                  <circle cx="14" cy="20.5" r=".9" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="stat-copy"><strong>40+</strong>A/B tests &amp; product experiments</span>
+            </li>
+            <li>
+              <span class="stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor">
+                  <path d="m14 2 12 6-12 6L2 8 14 2Zm-10 11-2 1 12 6 12-6-2-1M4 19l-2 1 12 6 12-6-2-1"/>
+                </svg>
+              </span>
+              <span class="stat-copy"><strong>30+</strong>end-to-end analytics projects</span>
+            </li>
+          </ul>
+          <!-- The WebP has a white canvas. Keep the blue mark opaque in both themes. -->
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <filter id="hcp-transparent" color-interpolation-filters="sRGB">
+              <feColorMatrix values="1 0 0 0 0
+                                     0 1 0 0 0
+                                     0 0 1 0 0
+                                    -1.1 0 0 1.1 0"/>
+            </filter>
+          </svg>
+          <ul class="hero-affiliations" aria-label="Professional affiliations">
+            <li>
+              <button type="button" aria-controls="housecall" title="View Housecall Pro in My Journey">
+                <img class="hcp-logo" src="assets/hcp-logo.webp" width="36" height="36" alt="">
+                <span>Product Analytics at <strong>Housecall Pro</strong><small>Since 2023</small></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" aria-controls="masters" title="View CU Boulder in My Journey">
+                <img src="assets/cu-logo.png" width="36" height="36" alt="">
+                <span><strong>M.S. in Data Science</strong><small>University of Colorado Boulder</small></span>
+              </button>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
     <section class="chapter" id="impact" aria-labelledby="impact-title">
@@ -732,84 +831,6 @@
             <p>Engineered features that fed into a B2B engagement model to power targeted campaigns.</p>
           </article>
         </div>
-      </div>
-    </section>
-    <section class="chapter" id="about" aria-labelledby="journey-title">
-      <div class="wrap chapter-layout">
-        <h2 id="journey-title">My Journey</h2>
-        <ol class="timeline" aria-label="My journey">
-          <li class="origin">
-            <svg role="img" aria-label="Baby" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 8C14 9 8 14 7 22a4.5 4.5 0 0 0 1 9c2 7 8 11 16 11s14-4 16-11a4.5 4.5 0 0 0 1-9C40 14 34 9 26 8"/>
-              <path d="M25 3c-7 0-8 11 0 11 5 0 5-7 0-6M18 31q6 7 12 0"/>
-              <g fill="currentColor" stroke="none"><circle cx="17" cy="24" r="1.7"/><circle cx="31" cy="24" r="1.7"/></g>
-            </svg>
-          </li>
-          <li>
-            <button class="milestone" type="button" aria-expanded="false" aria-controls="bachelors">
-              <span class="marker"></span>
-              <span class="year">2017</span>
-              <span class="position">Bachelor’s</span>
-              <span class="milestone-art"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M2 17 24 7l22 10-22 10zM10 21v12q14 11 28 0V21M24 17l19 9v10m-2 3 2-3 2 3"/>
-                </svg></span>
-            </button>
-            <p class="journey-detail" id="bachelors" hidden><strong>Bachelor’s.</strong> My first degree was in mechanical engineering.</p>
-          </li>
-          <li class="above">
-            <button class="milestone" type="button" aria-expanded="false" aria-controls="first-job">
-              <span class="marker"></span>
-              <span class="year">2017</span>
-              <span class="position">Data Analyst</span>
-              <span class="milestone-art"><img src="assets/journey/latentview.svg" alt="LatentView Analytics"></span>
-            </button>
-            <p class="journey-detail" id="first-job" hidden><strong>LatentView was my bullpen.</strong> I spent four years there learning the ropes, from matching company names to predicting engagement.</p>
-          </li>
-          <li class="internship">
-            <button class="milestone" type="button" aria-expanded="false" aria-controls="cires">
-              <span class="marker"></span>
-              <span class="year">Part-time</span>
-              <span class="position">Database Programmer</span>
-              <span class="milestone-art"><img class="cires" src="assets/journey/cires.svg" alt="CIRES"></span>
-            </button>
-            <p class="journey-detail" id="cires" hidden><strong>CIRES.</strong> I helped build a web form for uploading data during a three-month stint at CU Boulder.</p>
-          </li>
-          <li class="above internship">
-            <button class="milestone" type="button" aria-expanded="false" aria-controls="pdc">
-              <span class="marker"></span>
-              <span class="year">Summer</span>
-              <span class="position">Business Intelligence Intern</span>
-              <span class="milestone-art"><img class="pdc" src="assets/journey/pdc-energy.svg" alt="PDC Energy"></span>
-            </button>
-            <p class="journey-detail" id="pdc" hidden>I spent the summer at PDC Energy analyzing how plungers performed in oil wells.</p>
-          </li>
-          <li>
-            <button class="milestone" type="button" aria-expanded="false" aria-controls="masters">
-              <span class="marker"></span>
-              <span class="year">2021–2023</span>
-              <span class="position">Master’s</span>
-              <span class="milestone-art"><img class="boulder" src="assets/journey/cu-boulder.png" alt="University of Colorado Boulder"></span>
-            </button>
-            <p class="journey-detail" id="masters" hidden><strong>CU Boulder.</strong> I worked part-time while studying data science and graduated with my master’s in 2023.</p>
-          </li>
-          <li class="above">
-            <button class="milestone" type="button" aria-expanded="false" aria-controls="housecall">
-              <span class="marker"></span>
-              <span class="year">2023</span>
-              <span class="position">Data Scientist</span>
-              <span class="milestone-art"><img src="assets/journey/housecall-pro.svg" alt="Housecall Pro"></span>
-            </button>
-            <p class="journey-detail" id="housecall" hidden>I joined the product analytics team.</p>
-          </li>
-          <li>
-            <button class="present" type="button" aria-expanded="false" aria-controls="today">
-              <span class="marker"></span>
-              <span class="year">Present</span>
-            </button>
-            <p class="journey-detail" id="today" hidden>My work in product analytics has spanned growth, fintech, and SaaS products.</p>
-          </li>
-        </ol>
-        <p class="journey-hint">Hover or tap a milestone to explore.</p>
       </div>
     </section>
     <section class="chapter" id="expertise" aria-labelledby="expertise-title">
@@ -962,6 +983,84 @@
         </ul>
       </div>
     </section>
+    <section class="chapter" id="about" aria-labelledby="journey-title">
+      <div class="wrap chapter-layout">
+        <h2 id="journey-title">My Journey</h2>
+        <ol class="timeline" aria-label="My journey">
+          <li class="origin">
+            <svg role="img" aria-label="Baby" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 8C14 9 8 14 7 22a4.5 4.5 0 0 0 1 9c2 7 8 11 16 11s14-4 16-11a4.5 4.5 0 0 0 1-9C40 14 34 9 26 8"/>
+              <path d="M25 3c-7 0-8 11 0 11 5 0 5-7 0-6M18 31q6 7 12 0"/>
+              <g fill="currentColor" stroke="none"><circle cx="17" cy="24" r="1.7"/><circle cx="31" cy="24" r="1.7"/></g>
+            </svg>
+          </li>
+          <li>
+            <button class="milestone" type="button" aria-expanded="false" aria-controls="bachelors">
+              <span class="marker"></span>
+              <span class="year">2013–2017</span>
+              <span class="position">Bachelor’s</span>
+              <span class="milestone-art"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 17 24 7l22 10-22 10zM10 21v12q14 11 28 0V21M24 17l19 9v10m-2 3 2-3 2 3"/>
+                </svg></span>
+            </button>
+            <p class="journey-detail" id="bachelors" hidden><strong>Bachelor’s.</strong> My first degree was in mechanical engineering.</p>
+          </li>
+          <li class="above">
+            <button class="milestone" type="button" aria-expanded="false" aria-controls="first-job">
+              <span class="marker"></span>
+              <span class="year">2017–2021</span>
+              <span class="position">Data Analyst</span>
+              <span class="milestone-art"><img src="assets/journey/latentview.svg" alt="LatentView Analytics"></span>
+            </button>
+            <p class="journey-detail" id="first-job" hidden><strong>LatentView was my bullpen.</strong> I spent four years there learning the ropes, from matching company names to predicting engagement.</p>
+          </li>
+          <li class="internship">
+            <button class="milestone" type="button" aria-expanded="false" aria-controls="cires">
+              <span class="marker"></span>
+              <span class="year">Part-time</span>
+              <span class="position">Database Programmer</span>
+              <span class="milestone-art"><img class="cires" src="assets/journey/cires.svg" alt="CIRES"></span>
+            </button>
+            <p class="journey-detail" id="cires" hidden><strong>CIRES.</strong> I helped build a web form for uploading data during a three-month stint at CU Boulder.</p>
+          </li>
+          <li class="above internship">
+            <button class="milestone" type="button" aria-expanded="false" aria-controls="pdc">
+              <span class="marker"></span>
+              <span class="year">Summer</span>
+              <span class="position">Business Intelligence Intern</span>
+              <span class="milestone-art"><img class="pdc" src="assets/journey/pdc-energy.svg" alt="PDC Energy"></span>
+            </button>
+            <p class="journey-detail" id="pdc" hidden>I spent the summer at PDC Energy analyzing how plungers performed in oil wells.</p>
+          </li>
+          <li>
+            <button class="milestone" type="button" aria-expanded="false" aria-controls="masters">
+              <span class="marker"></span>
+              <span class="year">2021–2023</span>
+              <span class="position">Master’s</span>
+              <span class="milestone-art"><img class="boulder" src="assets/journey/cu-boulder.png" alt="University of Colorado Boulder"></span>
+            </button>
+            <p class="journey-detail" id="masters" hidden><strong>CU Boulder.</strong> I worked part-time while studying data science and graduated with my master’s in 2023.</p>
+          </li>
+          <li class="above">
+            <button class="milestone" type="button" aria-expanded="false" aria-controls="housecall">
+              <span class="marker"></span>
+              <span class="year">2023</span>
+              <span class="position">Product Analytics</span>
+              <span class="milestone-art"><img src="assets/journey/housecall-pro.svg" alt="Housecall Pro"></span>
+            </button>
+            <p class="journey-detail" id="housecall" hidden>I joined the product analytics team.</p>
+          </li>
+          <li>
+            <button class="present" type="button" aria-expanded="false" aria-controls="today">
+              <span class="marker"></span>
+              <span class="year">Present</span>
+            </button>
+            <p class="journey-detail" id="today" hidden>My work in product analytics has spanned growth, fintech, and SaaS products.</p>
+          </li>
+        </ol>
+        <p class="journey-hint">Hover or tap a milestone to explore.</p>
+      </div>
+    </section>
     <section class="chapter chapter-layout" id="testimonials" aria-labelledby="testimonials-title">
       <div class="wrap testimonials-heading">
         <h2 id="testimonials-title">Testimonials</h2>
@@ -1081,8 +1180,8 @@
           <ul>
             <li><a href="#intro">Home</a></li>
             <li><a href="#impact">Impact</a></li>
-            <li><a href="#about">About Me</a></li>
             <li><a href="#expertise">Expertise</a></li>
+            <li><a href="#about">About Me</a></li>
             <li><a href="#testimonials">Testimonials</a></li>
           </ul>
         </div>
@@ -1091,7 +1190,7 @@
           <ul>
             <li><a href="https://www.linkedin.com/in/aravy/" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="https://github.com/Aravy100" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a id="footer-resume" href="resume.pdf" target="_blank" rel="noopener">Resume</a><p id="footer-resume-status" role="status"></p></li>
+            <li><a id="footer-resume" href="https://drive.google.com/file/d/1ceQkHNTyECiLXnSMKF60Axo97FH0Apn-/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
             <li><a href="#contact">Get in touch</a></li>
           </ul>
         </div>
@@ -1126,27 +1225,9 @@
       location.href = contactForm.action + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
 
-    // Use the local PDF when available. A future Drive URL can replace the href directly.
-    function handleResume(resumeLink, status) {
-      if (resumeLink.getAttribute('href') !== 'resume.pdf' || location.protocol === 'file:') return;
-      resumeLink.addEventListener('click', async event => {
-        event.preventDefault();
-        try {
-          const response = await fetch(resumeLink.href, { method: 'HEAD', cache: 'no-store' });
-          if (response.ok && response.headers.get('content-type')?.includes('application/pdf')) {
-            location.assign(resumeLink.href);
-            return;
-          }
-        } catch {}
-        status.textContent = 'Resume PDF coming soon.';
-      });
-    }
-    handleResume(document.getElementById('resume-link'), document.getElementById('resume-status'));
-    handleResume(document.getElementById('footer-resume'), document.getElementById('footer-resume-status'));
-
-    // Highlight the chapter crossing the middle of the reading area.
+    // Track the section near the top so even short chapters stay active at their anchors.
     const chapterLinks = document.querySelectorAll('nav a:not([hidden])');
-    const currentChapter = new IntersectionObserver(entries => {
+    function highlightChapter(entries) {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         const id = target.dataset.parent || target.id;
@@ -1155,8 +1236,20 @@
           else link.removeAttribute('aria-current');
         }
       }
-    }, { rootMargin: '-49% 0px -49% 0px' });
-    document.querySelectorAll('main section:not([hidden])').forEach(section => currentChapter.observe(section));
+    }
+    let currentChapter;
+    function observeChapters() {
+      currentChapter?.disconnect();
+      const bar = document.querySelector('header').offsetHeight;
+      const top = Math.round(bar + Math.min(160, (innerHeight - bar) / 4));
+      const bottom = innerHeight - top - 1;
+      currentChapter = new IntersectionObserver(highlightChapter, {
+        rootMargin: `-${top}px 0px -${bottom}px 0px`
+      });
+      document.querySelectorAll('main section:not([hidden])').forEach(section => currentChapter.observe(section));
+    }
+    observeChapters();
+    window.addEventListener('resize', observeChapters);
 
     const expertiseTabs = [...document.querySelectorAll('.expertise-tabs button')];
     function selectExpertise(selected) {
@@ -1203,7 +1296,24 @@
 
     const timeline = document.querySelector('.timeline');
     const milestones = timeline.querySelectorAll('button');
+    const compactJourney = matchMedia('(max-width: 54rem)');
     let pinned = null;
+
+    // Keep the open note beside its milestone without covering the heading or spilling off the page.
+    function positionJourneyDetail() {
+      const detail = timeline.querySelector('.journey-detail:not([hidden])');
+      if (!detail || compactJourney.matches) return;
+      const bounds = timeline.getBoundingClientRect();
+      const title = document.getElementById('journey-title').getBoundingClientRect();
+      const item = detail.parentElement.getBoundingClientRect();
+      const note = detail.getBoundingClientRect();
+      const centered = item.left + (item.width - note.width) / 2;
+      const minLeft = note.top < title.bottom + 12 ? title.right + 12 : bounds.left;
+      const rightEdge = detail.id === 'today' ? document.documentElement.clientWidth - 16 : bounds.right;
+      const left = Math.min(rightEdge - note.width, Math.max(minLeft, centered));
+      detail.style.setProperty('--shift', (left - centered) + 'px');
+    }
+    window.addEventListener('resize', positionJourneyDetail);
 
     function showMilestone(active) {
       for (const button of milestones) {
@@ -1211,12 +1321,15 @@
         button.setAttribute('aria-expanded', button === active);
         detail.hidden = button !== active;
       }
+      if (active) positionJourneyDetail();
     }
     for (const button of milestones) {
-      button.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse' && matchMedia('(min-width: 54.01rem)').matches) showMilestone(button);
+      // Scrolling a milestone under a stationary pointer must not override a selection.
+      button.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse' || (!event.movementX && !event.movementY)) return;
+        if (button.getAttribute('aria-expanded') !== 'true' && !compactJourney.matches) showMilestone(button);
       });
-      button.addEventListener('pointerleave', event => {
+      button.parentElement.addEventListener('pointerleave', event => {
         if (event.pointerType === 'mouse' && !button.matches(':focus-visible')) showMilestone(pinned);
       });
       button.addEventListener('focus', () => {
@@ -1235,7 +1348,17 @@
       showMilestone(null);
     }
     document.addEventListener('click', event => {
-      if (!timeline.contains(event.target)) closeMilestone();
+      const affiliation = event.target.closest('.hero-affiliations button');
+      if (affiliation) {
+        const id = affiliation.getAttribute('aria-controls');
+        pinned = timeline.querySelector(`button[aria-controls="${id}"]`);
+        showMilestone(pinned);
+        pinned.focus({ preventScroll: true });
+        const destination = compactJourney.matches ? pinned : document.getElementById('about');
+        destination.scrollIntoView({ block: 'center' });
+      } else if (!timeline.contains(event.target)) {
+        closeMilestone();
+      }
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') closeMilestone();
@@ -1250,21 +1373,24 @@
     let headlineAnimations = [];
 
     function scheduleHeadline(delay = 0) {
-      if (!reducedMotion.matches) {
-        const ring = headlineButtons[headlineIndex].querySelector('circle');
-        headlineAnimations.push(ring.animate(
-          { strokeDashoffset: [1, 0] },
-          { duration: headlineHold, delay, fill: 'backwards' }
-        ));
-      }
+      if (reducedMotion.matches) return;
+      const ring = headlineButtons[headlineIndex].querySelector('circle');
+      headlineAnimations.push(ring.animate(
+        { strokeDashoffset: [1, 0] },
+        { duration: headlineHold, delay, fill: 'backwards' }
+      ));
       headlineTimer = setTimeout(() => showHeadline((headlineIndex + 1) % headlines.length), delay + headlineHold);
+    }
+
+    function stopHeadline() {
+      clearTimeout(headlineTimer);
+      headlineAnimations.forEach(animation => animation.cancel());
+      headlineAnimations = [];
     }
 
     function showHeadline(index) {
       if (index === headlineIndex) return;
-      clearTimeout(headlineTimer);
-      headlineAnimations.forEach(animation => animation.cancel());
-      headlineAnimations = [];
+      stopHeadline();
       const outgoing = headlines[headlineIndex];
       headlineButtons[headlineIndex].removeAttribute('aria-current');
       headlineIndex = index;
@@ -1368,6 +1494,8 @@
       updateMotion();
     });
     reducedMotion.addEventListener('change', () => {
+      stopHeadline();
+      scheduleHeadline();
       paused = reducedMotion.matches;
       updateMotion();
     });
@@ -1375,6 +1503,15 @@
       visible = entry.isIntersecting;
       updateMotion();
     }).observe(cloud);
+  </script>
+  <script>
+    if (location.hostname === 'aravy.me') {
+      const tracker = document.createElement('script');
+      tracker.dataset.goatcounter = 'https://aravy.goatcounter.com/count';
+      tracker.async = true;
+      tracker.src = 'https://gc.zgo.at/count.js';
+      document.body.appendChild(tracker);
+    }
   </script>
 </body>
 </html>
